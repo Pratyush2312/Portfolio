@@ -1,101 +1,137 @@
 import React from "react";
-import { FaReact, FaCss3Alt } from "react-icons/fa";
+import { FaReact, FaCss3Alt, FaNodeJs } from "react-icons/fa";
 import { BsTypescript } from "react-icons/bs";
 import { FiArrowUpRight } from "react-icons/fi";
-import { SiGsap } from "react-icons/si";
+import { SiGsap, SiExpress, SiMongodb } from "react-icons/si";
 
-const REPO_URL = "";
-
-const highlights = [
-  "Contributing to the development and improvement of reusable React components.",
-  "Working on interactive UI elements, animations, and component styling.",
-  "Improving component usability and consistency across the library.",
-  "Collaborating through Git and GitHub workflows, including code contributions and version control.",
+const contributions = [
+  {
+    name: "Tatva UI",
+    status: "Contributor",
+    category: "Open-Source Collaboration",
+    description:
+      "Collaborating on Tatva UI, a React component library focused on reusable, interactive, and visually engaging UI components.",
+    highlights: [
+      "Contributing to the development and improvement of reusable React components.",
+      "Working on interactive UI elements, animations, and component styling.",
+      "Improving component usability and consistency.",
+      "Collaborating through Git and GitHub workflows.",
+    ],
+    stack: [
+      { name: "React", icon: FaReact },
+      { name: "TypeScript", icon: BsTypescript },
+      { name: "CSS", icon: FaCss3Alt },
+      { name: "GSAP", icon: SiGsap },
+    ],
+    links: [
+      {
+        label: "Check the library",
+        url: "https://www.tattvaui.in",
+      },
+    ],
+  },
+  {
+    name: "Open Agent",
+    status: "2 PRs Merged",
+    category: "Open-Source Contribution",
+    description:
+      "Contributing to an open-source AI chat application by improving its tooling and conversation experience through feature development and backend engineering.",
+    highlights: [
+      "Built an npm package information tool with validation, error handling, and unit tests.",
+      "Improved chat title generation using the first user message and assistant response.",
+      "Added regression tests and safeguards against automatic titles overwriting manual renames.",
+      "Collaborated through GitHub issues, pull requests, code reviews, and Git workflows.",
+    ],
+    stack: [
+      { name: "React", icon: FaReact },
+      { name: "TypeScript", icon: BsTypescript },
+      { name: "Node.js", icon: FaNodeJs },
+      { name: "Express", icon: SiExpress },
+      { name: "MongoDB", icon: SiMongodb },
+    ],
+    links: [
+      {
+        label: "Repository",
+        url: "https://github.com/ankurdotio/open-agent",
+      },
+      {
+        label: "PR #35 · npm package info",
+        url: "https://github.com/ankurdotio/open-agent/pull/35",
+      },
+      {
+        label: "PR #55 · Chat title generation",
+        url: "https://github.com/ankurdotio/open-agent/pull/55",
+      },
+    ],
+  },
 ];
 
-const stack = [
-  { name: "React", Icon: FaReact },
-  { name: "TypeScript", Icon: BsTypescript },
-  { name: "CSS", Icon: FaCss3Alt },
-  { name: "GSAP", Icon: SiGsap },
-];
+const Collaboration = () => {
+  return (
+    <section className="flex flex-col gap-8">
+      {contributions.map((item) => (
+        <article
+          key={item.name}
+          className="flex flex-col border border-white/10 bg-neutral-950 p-6 transition-colors duration-300 hover:border-white/25">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <span className="text-xs uppercase tracking-[0.2em] text-neutral-500">
+                {item.category}
+              </span>
+              <h3 className="mt-2 text-2xl font-semibold text-white">
+                {item.name}
+              </h3>
+            </div>
 
-const Collaboration = () => (
-  <section
-    id="collaboration"
-    className="flex flex-col gap-3 px-3 py-4 font-sans sm:gap-4 sm:px-5 md:px-6">
-    {/* Header */}
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <h3 className="text-lg font-semibold tracking-tight text-white sm:text-xl">
-        Tatva UI
-      </h3>
-
-      <span className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-[#93939C] sm:text-xs">
-        Contributor
-      </span>
-    </div>
-
-    <p className="text-xs text-[#93939C] sm:text-sm">
-      Open-Source Collaboration
-    </p>
-
-    <p className="text-sm leading-relaxed text-white/90 sm:text-[15px]">
-      Collaborating on Tatva UI, a React component library focused on reusable,
-      interactive, and visually engaging UI components.
-    </p>
-
-    {/* Contributions */}
-    <ul className="flex flex-col gap-2">
-      {highlights.map((text) => (
-        <li
-          key={text}
-          className="flex items-start gap-3 text-xs leading-relaxed text-white/80 sm:text-sm">
-          <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[#93939C] sm:mt-2" />
-          <span>{text}</span>
-        </li>
-      ))}
-    </ul>
-
-    {/* Stack and links */}
-    <div className="mt-2 flex flex-col gap-4 border-t border-white/10 pt-3 sm:flex-row sm:items-center sm:justify-between">
-      <ul className="flex items-center gap-3">
-        {stack.map(({ name, Icon }) => (
-          <li key={name} className="group relative">
-            <Icon
-              role="img"
-              aria-label={name}
-              size={18}
-              className="text-[#93939C] transition-colors group-hover:text-white"
-            />
-
-            <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-neutral-900 px-2 py-1 text-xs text-white opacity-0 transition-opacity group-hover:opacity-100">
-              {name}
+            <span className="shrink-0 border border-emerald-500/30 px-3 py-1 text-xs text-emerald-400">
+              {item.status}
             </span>
-          </li>
-        ))}
-      </ul>
+          </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        {REPO_URL && (
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs text-[#93939C] transition-colors hover:text-white sm:text-sm">
-            View Repository <FiArrowUpRight size={14} />
-          </a>
-        )}
+          <p className="mt-5 text-sm leading-7 text-neutral-400">
+            {item.description}
+          </p>
 
-        <a
-          href="https://www.tattvaui.in"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-xs text-[#93939C] transition-colors hover:text-white sm:text-sm">
-          Check the library <FiArrowUpRight size={14} />
-        </a>
-      </div>
-    </div>
-  </section>
-);
+          <ul className="mt-5 flex flex-col gap-3">
+            {item.highlights.map((highlight, index) => (
+              <li
+                key={index}
+                className="flex gap-3 text-sm leading-6 text-neutral-300">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-500" />
+                {highlight}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            {item.stack.map(({ name, icon: Icon }) => (
+              <span
+                key={name}
+                title={name}
+                className="inline-flex items-center gap-2 border border-white/10 px-3 py-2 text-xs text-neutral-400">
+                <Icon className="text-sm" />
+                {name}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-5">
+            {item.links.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm text-white transition-colors hover:text-emerald-400">
+                {link.label}
+                <FiArrowUpRight />
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+};
 
 export default Collaboration;
