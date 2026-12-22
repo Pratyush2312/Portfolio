@@ -68,7 +68,7 @@ const contributions = [
 
 const Collaboration = () => {
   return (
-    <section className="flex flex-col gap-8">
+    <section id="collaboration" className="flex flex-col gap-8">
       {contributions.map((item) => (
         <article
           key={item.name}
