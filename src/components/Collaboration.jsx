@@ -72,23 +72,20 @@ const Collaboration = () => {
       {contributions.map((item) => (
         <article
           key={item.name}
-          className="flex flex-col border border-white/10 bg-neutral-950 p-6 transition-colors duration-300 hover:border-white/25">
+          className="relative px-8 py-8">
           <div className="flex items-start justify-between gap-4">
-            <div>
-              <span className="text-xs uppercase tracking-[0.2em] text-neutral-500">
-                {item.category}
-              </span>
-              <h3 className="mt-2 text-2xl font-semibold text-white">
-                {item.name}
-              </h3>
-            </div>
+            <h3 className="text-2xl font-semibold tracking-tight text-white">
+              {item.name}
+            </h3>
 
-            <span className="shrink-0 border border-emerald-500/30 px-3 py-1 text-xs text-emerald-400">
+            <span className="shrink-0 rounded-lg border border-white/15 bg-neutral-950 px-3 py-1.5 text-sm text-neutral-400">
               {item.status}
             </span>
           </div>
 
-          <p className="mt-5 text-sm leading-7 text-neutral-400">
+          <p className="mt-5 text-base text-neutral-400">{item.category}</p>
+
+          <p className="mt-5 text-base leading-7 text-neutral-200">
             {item.description}
           </p>
 
@@ -96,37 +93,35 @@ const Collaboration = () => {
             {item.highlights.map((highlight, index) => (
               <li
                 key={index}
-                className="flex gap-3 text-sm leading-6 text-neutral-300">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-neutral-500" />
+                className="flex gap-3 text-base leading-6 text-neutral-300">
+                <span className="text-neutral-500">•</span>
                 {highlight}
               </li>
             ))}
           </ul>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            {item.stack.map(({ name, icon: Icon }) => (
-              <span
-                key={name}
-                title={name}
-                className="inline-flex items-center gap-2 border border-white/10 px-3 py-2 text-xs text-neutral-400">
-                <Icon className="text-sm" />
-                {name}
-              </span>
-            ))}
-          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-5 border-t border-white/10 pt-5">
+            <div className="flex flex-wrap items-center gap-4 text-neutral-400">
+              {item.stack.map(({ name, icon: Icon }) => (
+                <span key={name} title={name}>
+                  <Icon className="text-xl" />
+                </span>
+              ))}
+            </div>
 
-          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/10 pt-5">
-            {item.links.map((link) => (
-              <a
-                key={link.url}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-white transition-colors hover:text-emerald-400">
-                {link.label}
-                <FiArrowUpRight />
-              </a>
-            ))}
+            <div className="flex flex-wrap gap-5">
+              {item.links.map((link) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-base text-neutral-400 transition-colors hover:text-white">
+                  {link.label}
+                  <FiArrowUpRight />
+                </a>
+              ))}
+            </div>
           </div>
         </article>
       ))}
